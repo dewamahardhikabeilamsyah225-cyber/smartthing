@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Surat Buat Kamu 💌</title><script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+<style>@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}.float{animation:float 3s ease-in-out infinite}
+.paper{background:repeating-linear-gradient(#fff,#fff 31px,#ffe4e6 32px)}</style></head>
+<body class="bg-orange-50 min-h-screen text-slate-900">
+<script>const CONFIG={namaDoi:"Anisa",namaPengirim:"Angga",pesan:"Hai, ini bukan surat biasa. Makasih ya udah ada, udah sabar, udah jadi tempat pulang paling nyaman. Aku ga janji sempurna, tapi aku janji selalu milih kamu, tiap hari.",alasan:["Senyum kamu, obat capek paling ampuh","Cara kamu ketawa sampe ga ada suaranya","Kamu selalu dengerin, bahkan pas aku ngelantur","Pokoknya kamu. Udah, itu aja ❤️"],foto:["https://picsum.photos/seed/doi1/600/700","https://picsum.photos/seed/doi2/600/700","https://picsum.photos/seed/doi3/600/700"]};</script>
+<section id="awal" class="min-h-screen flex flex-col items-center justify-center px-6 text-center">
+<p class="tracking-[.3em] text-rose-500 font-bold text-sm">SMARTTHING • SURAT BUAT DOI</p>
+<h1 class="text-4xl font-black mt-4">Ada surat buat<br><span id="nama" class="text-rose-500"></span> 💌</h1>
+<p class="text-slate-500 mt-3">Disegel pake cinta. Berani buka?</p>
+<button onclick="buka()" class="float mt-12 text-[150px] leading-none">✉️</button>
+<p class="font-bold animate-bounce mt-4">👆 Klik amplopnya</p></section>
+<section id="isi" class="hidden px-5 pb-20 max-w-xl mx-auto pt-10">
+<div class="paper rounded-[2rem] p-8 shadow-xl"><p class="font-black text-rose-500">Untuk <span id="nama2"></span>,</p>
+<p id="pesan" class="mt-4 text-lg leading-8 min-h-[160px]"></p>
+<p class="mt-6 font-bold text-right">— <span id="pengirim"></span> ❤️</p></div>
+<button onclick="alasanBaru()" class="w-full mt-8 bg-rose-500 text-white font-black py-4 rounded-2xl">Pencet buat alasan aku sayang kamu</button>
+<div id="alasan" class="hidden mt-4 bg-white rounded-2xl p-6 text-center font-bold text-lg shadow"></div>
+<h2 class="text-3xl font-black mt-14 text-center">Kita 📸</h2><div id="galeri" class="flex gap-4 mt-6 overflow-x-auto pb-4"></div>
+<p class="text-center text-slate-400 text-sm mt-10">Made with ❤️ by SMARTTHING</p></section>
+<script>nama.textContent=nama2.textContent=CONFIG.namaDoi;pengirim.textContent=CONFIG.namaPengirim;
+galeri.innerHTML=CONFIG.foto.map((f,i)=>`<div class="bg-white p-3 pb-8 rounded-xl shadow-lg shrink-0 w-52 ${i%2?'rotate-2':'-rotate-2'}"><img src="${f}" class="rounded-lg aspect-[6/7] object-cover w-full"></div>`).join('');
+function buka(){awal.classList.add('hidden');isi.classList.remove('hidden');confetti({particleCount:120,spread:80,origin:{y:.5}});
+let i=0;const t=CONFIG.pesan;const k=setInterval(()=>{pesan.textContent=t.slice(0,++i);if(i>=t.length)clearInterval(k)},25)}
+let ai=0;function alasanBaru(){alasan.classList.remove('hidden');alasan.textContent=CONFIG.alasan[ai++%CONFIG.alasan.length]}</script>
+</body></html>

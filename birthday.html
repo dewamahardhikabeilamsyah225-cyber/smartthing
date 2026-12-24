@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Happy Birthday!</title><script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+<style>@keyframes flicker{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}.flame{animation:flicker .3s infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}.float{animation:float 3s ease-in-out infinite}</style></head>
+<body class="bg-slate-950 text-white min-h-screen">
+<script>const CONFIG={namaDoi:"Anisa",namaPengirim:"Angga",pesan:"Pasar malam bulan Februari, kamu pegang tanganku pertama kali. Dari situ aku tau, aku mau rayain semua ulang tahun kamu bareng aku. Selamat ulang tahun ya!",foto:["https://picsum.photos/seed/love1/600/600","https://picsum.photos/seed/love2/600/600","https://picsum.photos/seed/love3/600/600","https://picsum.photos/seed/love4/600/600"]};</script>
+<section class="min-h-screen flex flex-col items-center justify-center px-6 text-center">
+<p class="tracking-[.3em] text-pink-400 font-bold text-sm">SMARTTHING • FOR YOU</p>
+<h1 class="text-5xl font-black mt-4">Happy Birthday,<br><span id="nama" class="text-pink-500"></span> 🎂</h1>
+<p class="text-slate-400 mt-4">Klik kuenya buat tiup lilinnya ya</p>
+<button onclick="tiup()" class="float mt-10 text-[140px] leading-none relative">🎂<span id="api" class="flame absolute -top-6 left-1/2 -translate-x-1/2 text-5xl">🔥</span></button>
+<p id="hint" class="mt-6 font-bold animate-bounce">👆 Klik kuenya</p></section>
+<section id="surat" class="hidden px-6 pb-20 max-w-xl mx-auto">
+<div class="bg-white text-slate-900 rounded-[2rem] p-8 shadow-2xl"><p class="text-pink-500 font-black">💌 Surat buat kamu</p>
+<p id="pesan" class="mt-4 text-lg"></p><p class="mt-6 font-bold">— <span id="pengirim"></span></p></div>
+<h2 class="text-3xl font-black mt-14 text-center">Kenangan kita 📸</h2><div id="galeri" class="grid grid-cols-2 gap-3 mt-6"></div>
+<button onclick="ledak()" class="w-full mt-10 bg-pink-500 font-black py-4 rounded-2xl">Klik lagi kalo seneng ❤️</button>
+<p class="text-center text-slate-500 text-sm mt-8">Made with ❤️ by SMARTTHING</p></section>
+<script>nama.textContent=CONFIG.namaDoi;pengirim.textContent=CONFIG.namaPengirim;pesan.textContent=CONFIG.pesan;
+galeri.innerHTML=CONFIG.foto.map(f=>`<img src="${f}" class="rounded-2xl aspect-square object-cover w-full">`).join('');
+let sudah=false;function ledak(){confetti({particleCount:180,spread:100,origin:{y:.6}})}
+function tiup(){if(sudah)return ledak();sudah=true;api.textContent="💨";hint.textContent="Yeay! Scroll ke bawah 🎉";ledak();surat.classList.remove('hidden');setTimeout(()=>surat.scrollIntoView({behavior:'smooth'}),800)}</script>
+</body></html>

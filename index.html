@@ -37,9 +37,9 @@
 <script>
 const WA="6281930553203";
 const data=[
-{cat:"Birthday",name:"Birthday Wishes",price:34000,emoji:"🎂",bg:"bg-slate-900",tag:"#1 Terlaris",demo:"birthday.html"},
-{cat:"Anniversary",name:"Surat Buat Doi",price:34000,emoji:"💌",bg:"bg-orange-50",demo:"surat.html"},
-{cat:"Minta Maaf",name:"Sorry",price:34000,emoji:"🥺",bg:"bg-stone-100",demo:"surat.html"}];
+{cat:"Birthday",name:"Birthday Wishes",price:15000,emoji:"🎂",bg:"bg-slate-900",tag:"#1 Terlaris",demo:"birthday.html"},
+{cat:"Anniversary",name:"Surat Buat Doi",price:15000,emoji:"💌",bg:"bg-orange-50",demo:"surat.html"},
+{cat:"Minta Maaf",name:"Sorry",price:15000,emoji:"🥺",bg:"bg-stone-100",demo:"surat.html"}];
 let selected=null,filter="All";
 const cats=["All","Anniversary","Birthday","Minta Maaf"];
 function render(){filters.innerHTML=cats.map(c=>`<button onclick="filter='${c}';render()" class="px-5 py-2 rounded-full border font-bold whitespace-nowrap ${filter==c?'bgpink text-white border-none':''}">${c}</button>`).join('');

@@ -122,7 +122,7 @@ function hitung(){
 function order(){
   let h=hitung();
   let addons=paket.checked?"Paket hemat semua add-on":([...document.querySelectorAll(".addonBox:checked")].map(b=>b.dataset.name).join(", ")||"-");
-  let teks=`Halo SMARTTHING, aku udah bayar Birthday Wishes ${rp(h.total)}
+  let teks=`Halo SMARTTHING, aku udah bayar  ${NAMA_TPL} ${rp(h.total)}
 Nama: ${nama.value}
 Doi: ${doi.value}
 Email: ${email.value}

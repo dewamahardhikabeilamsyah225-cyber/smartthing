@@ -49,7 +49,8 @@ grid.innerHTML=data.filter(d=>filter=="All"||d.cat==filter).map(d=>`<div>
 <p class="pink font-bold">Rp${d.price.toLocaleString('id-ID')}</p>
 <button onclick="openOrder(${data.indexOf(d)})" class="w-full bg-slate-900 text-white py-3 rounded-xl font-bold mt-2">Pakai template ini</button>
 <button onclick="window.open('${d.demo}','_blank')" class="w-full border py-3 rounded-xl font-bold mt-2">Lihat demo</button></div>`).join('')}
-function openOrder(i){selected=data[i];tplName.textContent=selected.name;tplName2.textContent=selected.name;tplPrice.textContent='Rp'+selected.price.toLocaleString('id-ID');order.classList.remove('hidden')}
+function openOrder(i){location.href="checkout.html?tpl="+encodeURIComponent(data[i].name)}
+
 function closeOrder(){order.classList.add('hidden')}
 function sendWA(){if(!nama.value||!doi.value||!hp.value)return alert('Isi nama, nama doi, sama nomor HP dulu');
 window.open(`https://wa.me/${WA}?text=${encodeURIComponent('Halo SMARTTHING, aku mau order '+selected.name+' Rp'+selected.price+'\nNama: '+nama.value+'\nDoi: '+doi.value+'\nEmail: '+email.value+'\nHP: '+hp.value+'\nPesan: '+pesan.value)}`,'_blank')}
